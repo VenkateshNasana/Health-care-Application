@@ -1,0 +1,15 @@
+{
+  "name": "carebridge-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "CareBridge Human-Centered Healthcare Application Monorepo",
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "start": "python main.py backend",
+    "test": "cd frontend && npm test"
+  },
+  "workspaces": [
+    "frontend"
+  ]
+}
