@@ -1,0 +1,14 @@
+from rest_framework import serializers
+from audit.models import AuditLog
+
+
+class AuditLogSerializer(serializers.ModelSerializer):
+    user_email = serializers.CharField(source='user.email', read_only=True)
+
+    class Meta:
+        model = AuditLog
+        fields = (
+            'id', 'user', 'user_email', 'action', 'model_name',
+            'object_id', 'details', 'ip_address', 'created_at'
+        )
+        read_only_fields = ('id', 'created_at')
